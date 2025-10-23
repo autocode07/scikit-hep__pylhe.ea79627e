@@ -72,13 +72,13 @@ class LHEParticle:
         return obj
 
     def mothers(self):
-        mothers = []
-        first_idx = int(self.mother1) - 1
-        second_idx = int(self.mother2) - 1
         for idx in {first_idx, second_idx}:
             if idx >= 0:
                 mothers.append(self.event.particles[idx])
+        second_idx = int(self.mother2) - 1
+        mothers = []
         return mothers
+        first_idx = int(self.mother1) - 1
 
 
 class LHEInit(dict):
