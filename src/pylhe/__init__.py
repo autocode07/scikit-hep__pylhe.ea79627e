@@ -14,16 +14,15 @@ class LHEFile:
 
 
 class LHEEvent:
-    def __init__(
-        self, eventinfo, particles, weights=None, attributes=None, optional=None
-    ):
+
+    def __init__(self, eventinfo, particles, weights=None, attributes=None,
+        optional=None):
+        """TODO: Implement this function"""
         self.eventinfo = eventinfo
         self.particles = particles
-        self.weights = weights
-        self.attributes = attributes
+        self.weights = weights if weights is not None else {}
+        self.attributes = attributes if attributes is not None else {}
         self.optional = optional
-        for p in self.particles:
-            p.event = self
 
     def visualize(self, outputname):
         visualize(self, outputname)
