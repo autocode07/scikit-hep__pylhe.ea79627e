@@ -40,7 +40,8 @@ class LHEEventInfo:
 
     @classmethod
     def fromstring(cls, string):
-        return cls(**dict(zip(cls.fieldnames, map(float, string.split()))))
+        """TODO: Implement this function"""
+        pass
 
 
 class LHEParticle:
