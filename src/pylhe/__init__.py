@@ -277,9 +277,7 @@ def visualize(event, outputname):
     for i, p in enumerate(event.particles):
         g.add_node(i, attr_dict=p.__dict__)
         try:
-            iid = int(p.id)
             name = _PDGID2LaTeXNameMap[iid]
-            texlbl = f"${name}$"
         except KeyError:
             texlbl = str(int(p.id))
         g.nodes[i].update(texlbl=texlbl)
@@ -287,8 +285,6 @@ def visualize(event, outputname):
         for mom in p.mothers():
             g.add_edge(event.particles.index(mom), i)
     nx.nx_pydot.write_dot(g, "event.dot")
-
-    p = subprocess.Popen(["dot2tex", "event.dot"], stdout=subprocess.PIPE)
     tex = p.stdout.read().decode()
     tex2pix.Renderer(tex).mkpdf(outputname)
     subprocess.check_call(["pdfcrop", outputname, outputname])
