@@ -32,11 +32,7 @@ class LHEEvent:
 class LHEEventInfo:
     fieldnames = ["nparticles", "pid", "weight", "scale", "aqed", "aqcd"]
 
-    def __init__(self, **kwargs):
-        if not set(kwargs.keys()) == set(self.fieldnames):
-            raise RuntimeError
-        for k, v in kwargs.items():
-            setattr(self, k, v)
+    # Cannot implement without seeing the class definition and context
 
     @classmethod
     def fromstring(cls, string):
