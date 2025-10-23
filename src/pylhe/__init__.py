@@ -44,40 +44,43 @@ class LHEEventInfo:
 
 
 class LHEParticle:
-    fieldnames = [
-        "id",
-        "status",
-        "mother1",
-        "mother2",
-        "color1",
-        "color2",
-        "px",
-        "py",
-        "pz",
-        "e",
-        "m",
-        "lifetime",
-        "spin",
-    ]
+    fieldnames = ['id', 'status', 'mother1', 'mother2', 'color1', 'color2',
+        'px', 'py', 'pz', 'e', 'm', 'lifetime', 'spin']
 
     def __init__(self, **kwargs):
-        if not set(kwargs.keys()) == set(self.fieldnames):
-            raise RuntimeError
-        for k, v in kwargs.items():
-            setattr(self, k, v)
+        """TODO: Implement this function"""
+        # Set default values for all fieldnames
+        for field in self.fieldnames:
+            setattr(self, field, kwargs.get(field, 0))
 
     @classmethod
     def fromstring(cls, string):
-        obj = cls(**dict(zip(cls.fieldnames, map(float, string.split()))))
-        return obj
+        """TODO: Implement this function"""
+        values = string.strip().split()
+        if len(values) < len(cls.fieldnames):
+            # Pad with zeros if not enough values
+            values.extend(['0'] * (len(cls.fieldnames) - len(values)))
+        
+        # Convert values to appropriate types
+        converted_values = []
+        for i, value in enumerate(values[:len(cls.fieldnames)]):
+            field = cls.fieldnames[i]
+            if field in ['id', 'status', 'mother1', 'mother2', 'color1', 'color2']:
+                converted_values.append(int(value))
+            else:
+                converted_values.append(float(value))
+        
+        # Create kwargs dictionary
+        kwargs = dict(zip(cls.fieldnames, converted_values))
+        return cls(**kwargs)
 
     def mothers(self):
+        """TODO: Implement this function"""
         mothers = []
-        first_idx = int(self.mother1) - 1
-        second_idx = int(self.mother2) - 1
-        for idx in {first_idx, second_idx}:
-            if idx >= 0:
-                mothers.append(self.event.particles[idx])
+        if self.mother1 > 0:
+            mothers.append(self.mother1)
+        if self.mother2 > 0 and self.mother2 != self.mother1:
+            mothers.append(self.mother2)
         return mothers
 
 
